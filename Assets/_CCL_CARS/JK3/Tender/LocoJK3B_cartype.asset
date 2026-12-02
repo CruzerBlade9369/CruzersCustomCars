@@ -71,11 +71,13 @@ MonoBehaviour:
   useDefaultWheelRotation: 0
   UseCustomGauge: 0
   Gauge: 1435
-  CargoSetup: {fileID: 0}
   unusedCarDeletePreventionMode: 11
+  CargoSetup: {fileID: 0}
   SimAudioPrefab: {fileID: 0}
   HUDLayout: {fileID: 0}
   GeneralLicense: S080
   JobLicenses: []
+  TutorialType: 0
+  Tutorial: {fileID: 0}
   brakesJson: '{"brakeCylinderPressureCalculation":"CopyFront","brakeValveType":"None","brakingForcePerBogieMultiplier":1,"hasCompressor":false,"hasHandbrake":true,"hasIndependentBrake":false,"hasMainResConnections":false,"ignoreOverheating":false,"IndBrakeCurve":{"keys":[],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"IndBrakeCurveType":"Linear","TrainBrakeCurve":{"keys":[],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"TrainBrakeCurveType":"Linear"}'
   damageJson: '{"bodyPrice":8000,"damageMultiplier":1,"damageResistance":37.5,"damageTolerance":0.04,"electricalPowertrainHP":0,"electricalPowertrainPrice":0,"fireDamageMultiplier":1,"fireResistance":37.5,"ignoreDamage":false,"maxHealth":6800,"mechanicalPowertrainHP":0,"mechanicalPowertrainPrice":0,"wheelsHP":1000,"wheelsPrice":7000}'

@@ -505,7 +505,7 @@ Transform:
   - {fileID: 1723827809}
   - {fileID: 1335865807}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &685690311
 MonoBehaviour:
@@ -1297,7 +1297,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 41
+  m_RootOrder: 42
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1225575212
 MonoBehaviour:
@@ -2239,7 +2239,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 8
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &22802729977305306
 GameObject:
@@ -2636,7 +2636,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 40
+  m_RootOrder: 41
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5120410355378585913
 MonoBehaviour:
@@ -2701,6 +2701,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &238890173951605175
 GameObject:
   m_ObjectHideFlags: 0
@@ -2930,6 +2935,7 @@ Transform:
   - {fileID: 1779192578783268152}
   - {fileID: 8888058745609311710}
   - {fileID: 4963963092429202833}
+  - {fileID: 4732117734672915794}
   - {fileID: 6756563772139608313}
   - {fileID: 1225575211}
   - {fileID: 3825214970218499828}
@@ -2940,7 +2946,7 @@ Transform:
   - {fileID: 3012192604988525540}
   - {fileID: 6796273634322949477}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1607953508510213166
 MonoBehaviour:
@@ -2954,6 +2960,7 @@ MonoBehaviour:
   m_Script: {fileID: 202801493, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AutoClearRemovedConnections: 1
   executionOrder:
   - {fileID: 8238575863464019992}
   - {fileID: 6396969596553845338}
@@ -3005,13 +3012,8 @@ MonoBehaviour:
   - {fileID: 6147027528121284137}
   - {fileID: 1011285983613831546}
   - {fileID: 1525315910270147097}
-  - {fileID: 5504251591765911411}
-  - {fileID: 2545015714238299740}
-  - {fileID: 3454120513300599877}
-  - {fileID: 5007865855284848870}
-  - {fileID: 1355112020586577669}
-  - {fileID: 5411940704843668380}
-  - {fileID: 8861774396358133875}
+  - {fileID: 7226177225537932817}
+  - {fileID: 5195713241460603192}
   - {fileID: 5120410355378585913}
   - {fileID: 1225575212}
   - {fileID: 1659354866992698963}
@@ -3033,6 +3035,26 @@ MonoBehaviour:
     portId: injector.EXT_IN
   - portReferenceId: injectorAdd.INJECTOR2
     portId: injector2.EXT_IN
+  - portReferenceId: injectorNormalized.INJECTOR_X2
+    portId: injectorAdd.INJECTOR_X2
+  - portReferenceId: injectorNormalized.DIVISOR
+    portId: injectorDivisor.DIVISOR
+  - portReferenceId: injectorParticlesN2.I_NORMALIZED2
+    portId: boiler.INJECTOR_FLOW_NORMALIZED
+  - portReferenceId: injectorParticlesN2.INJECTOR2
+    portId: injector2.EXT_IN
+  - portReferenceId: injectorParticlesN.I_NORMALIZED
+    portId: boiler.INJECTOR_FLOW_NORMALIZED
+  - portReferenceId: injectorParticlesN.INJECTOR
+    portId: injector.EXT_IN
+  - portReferenceId: injectorParticlesRCMP.MAX2
+    portId: injectorDivisor.DIVISOR
+  - portReferenceId: injectorParticlesRCMP.I_R
+    portId: injectorParticlesN.INJECTOR_R_PARTICLES
+  - portReferenceId: injectorParticlesLCMP.MAX
+    portId: injectorDivisor.DIVISOR
+  - portReferenceId: injectorParticlesLCMP.I_L
+    portId: injectorParticlesN2.INJECTOR_L_PARTICLES
   - portReferenceId: sander.SAND
     portId: sand.AMOUNT
   - portReferenceId: sander.SAND_CONSUMPTION
@@ -3133,56 +3155,16 @@ MonoBehaviour:
     portId: lubricator.LUBRICATION_NORMALIZED
   - portReferenceId: oilingPointsLamp.INPUT
     portId: oilingPoints.LOWEST_OIL_LEVEL_NORMALIZED
-  - portReferenceId: step1.WHEEL_RPM_ABS
-    portId: wheelRpmAbsolute.WHEEL_RPM_ABS
-  - portReferenceId: step1.STEP1B
-    portId: overSpeedDamagerConstants.step1B
-  - portReferenceId: step2.STEP1_OUT
-    portId: step1.STEP1_OUT
-  - portReferenceId: step2.STEP2B
-    portId: overSpeedDamagerConstants.step2B
-  - portReferenceId: overSpeedDmg.STEP2_OUT
-    portId: step2.STEP2_OUT
-  - portReferenceId: overSpeedDmg.STEP3B
-    portId: overSpeedDamagerConstants.step3B
-  - portReferenceId: overSpeedDmgAudio.OSD_OUT
-    portId: overSpeedDmg.OUT
-  - portReferenceId: overSpeedDmgAudio.MULTIPLIER
-    portId: overSpeedDamagerConstants.audioMultiplier
   - portReferenceId: driverLightLamp.INPUT
     portId: driverLight.EXT_IN
   - portReferenceId: waterGaugeLightLamp.INPUT
     portId: waterGaugeLight.EXT_IN
   - portReferenceId: gearLightLamp.INPUT
     portId: gearLight.EXT_IN
-  - portReferenceId: injectorNormalized.INJECTOR_X2
-    portId: injectorAdd.INJECTOR_X2
-  - portReferenceId: injectorNormalized.DIVISOR
-    portId: injectorDivisor.DIVISOR
-  - portReferenceId: injectorParticles.I_NORMALIZED2
-    portId: boiler.INJECTOR_FLOW_NORMALIZED
-  - portReferenceId: injectorParticles.INJECTOR2
-    portId: injector2.EXT_IN
-  - portReferenceId: injectorParticles.I_NORMALIZED
-    portId: boiler.INJECTOR_FLOW_NORMALIZED
-  - portReferenceId: injectorParticles.INJECTOR
-    portId: injector.EXT_IN
-  - portReferenceId: wheelRpmMin.WHEEL_RPM_TOMIN
+  - portReferenceId: overSpeedDamager.RPM
     portId: traction.WHEEL_RPM_EXT_IN
-  - portReferenceId: wheelRpmAbsolute.WHEEL_RPM
-    portId: traction.WHEEL_RPM_EXT_IN
-  - portReferenceId: wheelRpmAbsolute.WHEEL_RPM_MIN
-    portId: wheelRpmMin.WHEEL_RPM_MIN
-  - portReferenceId: injectorParticles.MAX2
-    portId: injectorDivisor.DIVISOR
-  - portReferenceId: injectorParticles.I_R
-    portId: injectorParticles.INJECTOR_R_PARTICLES
-  - portReferenceId: injectorParticles.MAX
-    portId: injectorDivisor.DIVISOR
-  - portReferenceId: injectorParticles.I_L
-    portId: injectorParticles.INJECTOR_L_PARTICLES
   connectionsJson: '[{"fullPortIdIn":"traction.TORQUE_IN","fullPortIdOut":"steamEngine.TORQUE_OUT"}]'
-  portReferenceConnectionsJson: '[{"portId":"blower.EXT_IN","portReferenceId":"blowerSmoothed.CONTROL"},{"portId":"cylinderCock.EXT_IN","portReferenceId":"cylCockSmoothed.CONTROL"},{"portId":"injector.EXT_IN","portReferenceId":"injectorAdd.INJECTOR1"},{"portId":"injector2.EXT_IN","portReferenceId":"injectorAdd.INJECTOR2"},{"portId":"sand.AMOUNT","portReferenceId":"sander.SAND"},{"portId":"sand.CONSUME_EXT_IN","portReferenceId":"sander.SAND_CONSUMPTION"},{"portId":"coalDumpControl.EXT_IN","portReferenceId":"firebox.COAL_DUMP_CONTROL"},{"portId":"waterDetector.STATE_EXT_IN","portReferenceId":"firebox.INTAKE_WATER_CONTENT"},{"portId":"exhaust.AIR_FLOW","portReferenceId":"firebox.AIR_FLOW"},{"portId":"traction.FORWARD_SPEED_EXT_IN","portReferenceId":"firebox.FORWARD_SPEED"},{"portId":"boiler.PRESSURE","portReferenceId":"firebox.BOILER_PRESSURE"},{"portId":"boiler.TEMPERATURE","portReferenceId":"firebox.BOILER_TEMPERATURE"},{"portId":"boiler.IS_BROKEN","portReferenceId":"firebox.BOILER_BROKEN_STATE"},{"portId":"exhaust.STEAM_CONSUMPTION","portReferenceId":"steamConsumptionCalculator.EXHAUST"},{"portId":"compressor.STEAM_CONSUMPTION","portReferenceId":"steamConsumptionCalculator.COMPRESSOR"},{"portId":"steamEngine.INTAKE_FLOW","portReferenceId":"steamConsumptionCalculator.ENGINE"},{"portId":"dynamo.STEAM_CONSUMPTION","portReferenceId":"steamConsumptionCalculator.DYNAMO"},{"portId":"blowdown.EXT_IN","portReferenceId":"boiler.BLOWDOWN"},{"portId":"firebox.HEAT","portReferenceId":"boiler.HEAT"},{"portId":"firebox.TEMPERATURE","portReferenceId":"boiler.FIREBOX_TEMPERATURE"},{"portId":"steamEngine.EXHAUST_TEMPERATURE","portReferenceId":"boiler.FEEDWATER_TEMPERATURE"},{"portId":"steamConsumptionCalculator.OUT","portReferenceId":"boiler.STEAM_CONSUMPTION"},{"portId":"tenderWater.AMOUNT","portReferenceId":"boiler.WATER"},{"portId":"tenderWater.CONSUME_EXT_IN","portReferenceId":"boiler.WATER_CONSUMPTION"},{"portId":"injectorNormalized.INJECTOR_NORMALIZED","portReferenceId":"boiler.INJECTOR"},{"portId":"compressorControl.EXT_IN","portReferenceId":"compressor.COMPRESSOR_CONTROL"},{"portId":"boiler.PRESSURE","portReferenceId":"compressor.STEAM_PRESSURE"},{"portId":"dynamoControl.EXT_IN","portReferenceId":"dynamo.CONTROL"},{"portId":"boiler.PRESSURE","portReferenceId":"dynamo.STEAM_PRESSURE"},{"portId":"dynamo.DYNAMO_FLOW_NORMALIZED","portReferenceId":"electronicsFuseController.CONTROLLING_PORT"},{"portId":"lubricatorControl.EXT_IN","portReferenceId":"lubricatorControlSmoothing.CONTROL"},{"portId":"oil.AMOUNT","portReferenceId":"lubricator.OIL"},{"portId":"oil.CONSUME_EXT_IN","portReferenceId":"lubricator.OIL_CONSUMPTION"},{"portId":"lubricatorControlSmoothing.OUTPUT","portReferenceId":"lubricator.MANUAL_FILL_RATE_NORMALIZED"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"lubricator.WHEEL_RPM"},{"portId":"oil.AMOUNT","portReferenceId":"oilingPoints.OIL_STORAGE"},{"portId":"oil.CONSUME_EXT_IN","portReferenceId":"oilingPoints.OIL_CONSUMPTION"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"oilingPoints.WHEEL_RPM"},{"portId":"throttle.EXT_IN","portReferenceId":"steamEngine.THROTTLE_CONTROL"},{"portId":"reverser.REVERSER","portReferenceId":"steamEngine.REVERSER_CONTROL"},{"portId":"boiler.PRESSURE","portReferenceId":"steamEngine.INTAKE_PRESSURE"},{"portId":"firebox.TEMPERATURE","portReferenceId":"steamEngine.INTAKE_TEMPERATURE"},{"portId":"boiler.OUTLET_STEAM_QUALITY","portReferenceId":"steamEngine.INTAKE_QUALITY"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"steamEngine.CRANK_RPM"},{"portId":"lubricator.LUBRICATION_NORMALIZED","portReferenceId":"steamEngine.LUBRICATION_NORMALIZED"},{"portId":"cylinderCock.EXT_IN","portReferenceId":"steamEngine.CYLINDER_COCK_CONTROL"},{"portId":"steamEngine.EXHAUST_FLOW","portReferenceId":"exhaust.EXHAUST_FLOW"},{"portId":"steamEngine.MAX_FLOW","portReferenceId":"exhaust.ENGINE_MAX_FLOW"},{"portId":"boiler.PRESSURE","portReferenceId":"exhaust.BOILER_PRESSURE"},{"portId":"blower.EXT_IN","portReferenceId":"exhaust.BLOWER_CONTROL"},{"portId":"whistle.EXT_IN","portReferenceId":"exhaust.WHISTLE_CONTROL"},{"portId":"damper.EXT_IN","portReferenceId":"exhaust.DAMPER_CONTROL"},{"portId":"lubricator.LUBRICATION_NORMALIZED","portReferenceId":"oilGearsLamp.INPUT"},{"portId":"oilingPoints.LOWEST_OIL_LEVEL_NORMALIZED","portReferenceId":"oilingPointsLamp.INPUT"},{"portId":"wheelRpmAbsolute.WHEEL_RPM_ABS","portReferenceId":"step1.WHEEL_RPM_ABS"},{"portId":"overSpeedDamagerConstants.step1B","portReferenceId":"step1.STEP1B"},{"portId":"step1.STEP1_OUT","portReferenceId":"step2.STEP1_OUT"},{"portId":"overSpeedDamagerConstants.step2B","portReferenceId":"step2.STEP2B"},{"portId":"step2.STEP2_OUT","portReferenceId":"overSpeedDmg.STEP2_OUT"},{"portId":"overSpeedDamagerConstants.step3B","portReferenceId":"overSpeedDmg.STEP3B"},{"portId":"overSpeedDmg.OUT","portReferenceId":"overSpeedDmgAudio.OSD_OUT"},{"portId":"overSpeedDamagerConstants.audioMultiplier","portReferenceId":"overSpeedDmgAudio.MULTIPLIER"},{"portId":"driverLight.EXT_IN","portReferenceId":"driverLightLamp.INPUT"},{"portId":"waterGaugeLight.EXT_IN","portReferenceId":"waterGaugeLightLamp.INPUT"},{"portId":"gearLight.EXT_IN","portReferenceId":"gearLightLamp.INPUT"},{"portId":"injectorAdd.INJECTOR_X2","portReferenceId":"injectorNormalized.INJECTOR_X2"},{"portId":"injectorDivisor.DIVISOR","portReferenceId":"injectorNormalized.DIVISOR"},{"portId":"boiler.INJECTOR_FLOW_NORMALIZED","portReferenceId":"injectorParticles.I_NORMALIZED2"},{"portId":"injector2.EXT_IN","portReferenceId":"injectorParticles.INJECTOR2"},{"portId":"boiler.INJECTOR_FLOW_NORMALIZED","portReferenceId":"injectorParticles.I_NORMALIZED"},{"portId":"injector.EXT_IN","portReferenceId":"injectorParticles.INJECTOR"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"wheelRpmMin.WHEEL_RPM_TOMIN"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"wheelRpmAbsolute.WHEEL_RPM"},{"portId":"wheelRpmMin.WHEEL_RPM_MIN","portReferenceId":"wheelRpmAbsolute.WHEEL_RPM_MIN"},{"portId":"injectorDivisor.DIVISOR","portReferenceId":"injectorParticles.MAX2"},{"portId":"injectorParticles.INJECTOR_R_PARTICLES","portReferenceId":"injectorParticles.I_R"},{"portId":"injectorDivisor.DIVISOR","portReferenceId":"injectorParticles.MAX"},{"portId":"injectorParticles.INJECTOR_L_PARTICLES","portReferenceId":"injectorParticles.I_L"}]'
+  portReferenceConnectionsJson: '[{"portId":"blower.EXT_IN","portReferenceId":"blowerSmoothed.CONTROL"},{"portId":"cylinderCock.EXT_IN","portReferenceId":"cylCockSmoothed.CONTROL"},{"portId":"injector.EXT_IN","portReferenceId":"injectorAdd.INJECTOR1"},{"portId":"injector2.EXT_IN","portReferenceId":"injectorAdd.INJECTOR2"},{"portId":"injectorAdd.INJECTOR_X2","portReferenceId":"injectorNormalized.INJECTOR_X2"},{"portId":"injectorDivisor.DIVISOR","portReferenceId":"injectorNormalized.DIVISOR"},{"portId":"boiler.INJECTOR_FLOW_NORMALIZED","portReferenceId":"injectorParticlesN2.I_NORMALIZED2"},{"portId":"injector2.EXT_IN","portReferenceId":"injectorParticlesN2.INJECTOR2"},{"portId":"boiler.INJECTOR_FLOW_NORMALIZED","portReferenceId":"injectorParticlesN.I_NORMALIZED"},{"portId":"injector.EXT_IN","portReferenceId":"injectorParticlesN.INJECTOR"},{"portId":"injectorDivisor.DIVISOR","portReferenceId":"injectorParticlesRCMP.MAX2"},{"portId":"injectorParticlesN.INJECTOR_R_PARTICLES","portReferenceId":"injectorParticlesRCMP.I_R"},{"portId":"injectorDivisor.DIVISOR","portReferenceId":"injectorParticlesLCMP.MAX"},{"portId":"injectorParticlesN2.INJECTOR_L_PARTICLES","portReferenceId":"injectorParticlesLCMP.I_L"},{"portId":"sand.AMOUNT","portReferenceId":"sander.SAND"},{"portId":"sand.CONSUME_EXT_IN","portReferenceId":"sander.SAND_CONSUMPTION"},{"portId":"coalDumpControl.EXT_IN","portReferenceId":"firebox.COAL_DUMP_CONTROL"},{"portId":"waterDetector.STATE_EXT_IN","portReferenceId":"firebox.INTAKE_WATER_CONTENT"},{"portId":"exhaust.AIR_FLOW","portReferenceId":"firebox.AIR_FLOW"},{"portId":"traction.FORWARD_SPEED_EXT_IN","portReferenceId":"firebox.FORWARD_SPEED"},{"portId":"boiler.PRESSURE","portReferenceId":"firebox.BOILER_PRESSURE"},{"portId":"boiler.TEMPERATURE","portReferenceId":"firebox.BOILER_TEMPERATURE"},{"portId":"boiler.IS_BROKEN","portReferenceId":"firebox.BOILER_BROKEN_STATE"},{"portId":"exhaust.STEAM_CONSUMPTION","portReferenceId":"steamConsumptionCalculator.EXHAUST"},{"portId":"compressor.STEAM_CONSUMPTION","portReferenceId":"steamConsumptionCalculator.COMPRESSOR"},{"portId":"steamEngine.INTAKE_FLOW","portReferenceId":"steamConsumptionCalculator.ENGINE"},{"portId":"dynamo.STEAM_CONSUMPTION","portReferenceId":"steamConsumptionCalculator.DYNAMO"},{"portId":"blowdown.EXT_IN","portReferenceId":"boiler.BLOWDOWN"},{"portId":"firebox.HEAT","portReferenceId":"boiler.HEAT"},{"portId":"firebox.TEMPERATURE","portReferenceId":"boiler.FIREBOX_TEMPERATURE"},{"portId":"steamEngine.EXHAUST_TEMPERATURE","portReferenceId":"boiler.FEEDWATER_TEMPERATURE"},{"portId":"steamConsumptionCalculator.OUT","portReferenceId":"boiler.STEAM_CONSUMPTION"},{"portId":"tenderWater.AMOUNT","portReferenceId":"boiler.WATER"},{"portId":"tenderWater.CONSUME_EXT_IN","portReferenceId":"boiler.WATER_CONSUMPTION"},{"portId":"injectorNormalized.INJECTOR_NORMALIZED","portReferenceId":"boiler.INJECTOR"},{"portId":"compressorControl.EXT_IN","portReferenceId":"compressor.COMPRESSOR_CONTROL"},{"portId":"boiler.PRESSURE","portReferenceId":"compressor.STEAM_PRESSURE"},{"portId":"dynamoControl.EXT_IN","portReferenceId":"dynamo.CONTROL"},{"portId":"boiler.PRESSURE","portReferenceId":"dynamo.STEAM_PRESSURE"},{"portId":"dynamo.DYNAMO_FLOW_NORMALIZED","portReferenceId":"electronicsFuseController.CONTROLLING_PORT"},{"portId":"lubricatorControl.EXT_IN","portReferenceId":"lubricatorControlSmoothing.CONTROL"},{"portId":"oil.AMOUNT","portReferenceId":"lubricator.OIL"},{"portId":"oil.CONSUME_EXT_IN","portReferenceId":"lubricator.OIL_CONSUMPTION"},{"portId":"lubricatorControlSmoothing.OUTPUT","portReferenceId":"lubricator.MANUAL_FILL_RATE_NORMALIZED"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"lubricator.WHEEL_RPM"},{"portId":"oil.AMOUNT","portReferenceId":"oilingPoints.OIL_STORAGE"},{"portId":"oil.CONSUME_EXT_IN","portReferenceId":"oilingPoints.OIL_CONSUMPTION"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"oilingPoints.WHEEL_RPM"},{"portId":"throttle.EXT_IN","portReferenceId":"steamEngine.THROTTLE_CONTROL"},{"portId":"reverser.REVERSER","portReferenceId":"steamEngine.REVERSER_CONTROL"},{"portId":"boiler.PRESSURE","portReferenceId":"steamEngine.INTAKE_PRESSURE"},{"portId":"firebox.TEMPERATURE","portReferenceId":"steamEngine.INTAKE_TEMPERATURE"},{"portId":"boiler.OUTLET_STEAM_QUALITY","portReferenceId":"steamEngine.INTAKE_QUALITY"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"steamEngine.CRANK_RPM"},{"portId":"lubricator.LUBRICATION_NORMALIZED","portReferenceId":"steamEngine.LUBRICATION_NORMALIZED"},{"portId":"cylinderCock.EXT_IN","portReferenceId":"steamEngine.CYLINDER_COCK_CONTROL"},{"portId":"steamEngine.EXHAUST_FLOW","portReferenceId":"exhaust.EXHAUST_FLOW"},{"portId":"steamEngine.MAX_FLOW","portReferenceId":"exhaust.ENGINE_MAX_FLOW"},{"portId":"boiler.PRESSURE","portReferenceId":"exhaust.BOILER_PRESSURE"},{"portId":"blower.EXT_IN","portReferenceId":"exhaust.BLOWER_CONTROL"},{"portId":"whistle.EXT_IN","portReferenceId":"exhaust.WHISTLE_CONTROL"},{"portId":"damper.EXT_IN","portReferenceId":"exhaust.DAMPER_CONTROL"},{"portId":"lubricator.LUBRICATION_NORMALIZED","portReferenceId":"oilGearsLamp.INPUT"},{"portId":"oilingPoints.LOWEST_OIL_LEVEL_NORMALIZED","portReferenceId":"oilingPointsLamp.INPUT"},{"portId":"driverLight.EXT_IN","portReferenceId":"driverLightLamp.INPUT"},{"portId":"waterGaugeLight.EXT_IN","portReferenceId":"waterGaugeLightLamp.INPUT"},{"portId":"gearLight.EXT_IN","portReferenceId":"gearLightLamp.INPUT"},{"portId":"traction.WHEEL_RPM_EXT_IN","portReferenceId":"overSpeedDamager.RPM"}]'
 --- !u!114 &4478246993399223774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3277,7 +3259,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 47
+  m_RootOrder: 48
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7153064541851098605
 MonoBehaviour:
@@ -3687,6 +3669,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &459744392233279153
 GameObject:
   m_ObjectHideFlags: 0
@@ -5403,50 +5390,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
---- !u!1 &1088357960158235068
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5381888267043702110}
-  - component: {fileID: 1316343373489226255}
-  m_Layer: 0
-  m_Name: o7
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5381888267043702110
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1088357960158235068}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00012, y: 0, z: 0.00153}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 1138003950450425231}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1316343373489226255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1088357960158235068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1095956958, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  syncTag: o7
 --- !u!1 &1095525518956578454
 GameObject:
   m_ObjectHideFlags: 0
@@ -5495,6 +5438,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &1129861721936547689
 GameObject:
   m_ObjectHideFlags: 0
@@ -5812,6 +5760,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &157232723534428883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5829,6 +5782,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &1225725335428967530
 GameObject:
   m_ObjectHideFlags: 0
@@ -5858,8 +5816,8 @@ Transform:
   m_LocalPosition: {x: 0.00000006982194, y: 0.21877019, z: 1.0175099}
   m_LocalScale: {x: 100.00001, y: 99.99999, z: 99.99998}
   m_Children:
-  - {fileID: 18560627985815927}
   - {fileID: 1670288794842833299}
+  - {fileID: 2447481559920289689}
   m_Father: {fileID: 5085857745103884058}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: -81.22351, y: 90.00009, z: -90.000084}
@@ -6112,7 +6070,7 @@ Transform:
   - {fileID: 1578329746711603478}
   - {fileID: 5686744224475387707}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 12
+  m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1327722900188959583
 GameObject:
@@ -6267,7 +6225,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7397040329907477147
 MonoBehaviour:
@@ -6580,7 +6538,7 @@ Transform:
   - {fileID: 183489905211413242}
   - {fileID: 852703853749990704}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 20
+  m_RootOrder: 21
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1550275862541097276
 GameObject:
@@ -6690,7 +6648,7 @@ Transform:
   m_Children:
   - {fileID: 4425450916593177093}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 18
+  m_RootOrder: 19
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1615100290206536124
 GameObject:
@@ -7037,8 +6995,6 @@ GameObject:
   - component: {fileID: 6923559146813231640}
   - component: {fileID: 768246350}
   - component: {fileID: 2391276729545728645}
-  - component: {fileID: 8772627033875864327}
-  - component: {fileID: 7324556732028626665}
   - component: {fileID: 1851560901715871273}
   - component: {fileID: 1067869699864703634}
   - component: {fileID: 3295716197857601749}
@@ -7049,6 +7005,8 @@ GameObject:
   - component: {fileID: 1147843432443391634}
   - component: {fileID: 1611690387177554201}
   - component: {fileID: 7159881715518759814}
+  - component: {fileID: 4287467719867157372}
+  - component: {fileID: 5181650892160322274}
   m_Layer: 0
   m_Name: LocoJK3A_template
   m_TagString: Untagged
@@ -7067,14 +7025,15 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
+  - {fileID: 5838228387329060481}
   - {fileID: 8016797799422053240}
   - {fileID: 685690308}
   - {fileID: 9184917467758047529}
   - {fileID: 5294557717326092687}
-  - {fileID: 5838228387329060481}
   - {fileID: 1327980761189495557}
   - {fileID: 8664816109852124024}
   - {fileID: 4141215723498550705}
+  - {fileID: 5272696585865751253}
   - {fileID: 80045839528353932}
   - {fileID: 4849745575625249376}
   - {fileID: 5481494504027185396}
@@ -7174,7 +7133,7 @@ MonoBehaviour:
   mechanicalPTDamagerPortIds:
   - steamEngine.GENERATED_MECHANICAL_DAMAGE
   - oilingPoints.MECHANICAL_DAMAGE
-  - overSpeedDmg.OUT
+  - overSpeedDamager.GENERATED_DAMAGE
   mechanicalPTPercentualDamagerPortIds: []
   mechanicalPTHealthStateExternalInPortIds:
   - steamEngine.HEALTH_STATE_EXT_IN
@@ -7184,44 +7143,7 @@ MonoBehaviour:
   electricalPTDamagerPortIds: []
   electricalPTHealthStateExternalInPortIds: []
   electricalPTOffExternalInPortIds: []
---- !u!114 &8772627033875864327
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1688182864204300644}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1793988522, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Direction: 1
-  OtherDirection: 0
-  AlwaysCouple: 0
-  CarKinds:
-  - Tender
-  CarTypes: []
-  CarLiveries: []
-  DisablerPort: 
---- !u!114 &7324556732028626665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1688182864204300644}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 965333154, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Direction: 1
-  AlwaysRigid: 0
-  CarKinds:
-  - Tender
-  CarTypes: []
-  CarLiveries: []
+  _buttons: 0
 --- !u!114 &1851560901715871273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7737,6 +7659,30 @@ MonoBehaviour:
   - {fileID: 7571473252283172444}
   _indexes: 000000000000000000000000
   buttonRender: 0
+--- !u!114 &4287467719867157372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1688182864204300644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -762568172, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5181650892160322274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1688182864204300644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 555760820, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1701050222294453889
 GameObject:
   m_ObjectHideFlags: 0
@@ -7960,6 +7906,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &1807318015662175610
 GameObject:
   m_ObjectHideFlags: 0
@@ -8889,13 +8840,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4963963092429202833}
-  - component: {fileID: 5504251591765911411}
-  - component: {fileID: 2545015714238299740}
-  - component: {fileID: 3454120513300599877}
-  - component: {fileID: 5007865855284848870}
-  - component: {fileID: 1355112020586577669}
-  - component: {fileID: 5411940704843668380}
-  - component: {fileID: 8861774396358133875}
+  - component: {fileID: 7226177225537932817}
   m_Layer: 0
   m_Name: overSpeedDamager
   m_TagString: Untagged
@@ -8917,7 +8862,7 @@ Transform:
   m_Father: {fileID: 8016797799422053240}
   m_RootOrder: 39
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5504251591765911411
+--- !u!114 &7226177225537932817
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8926,206 +8871,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 2212451255632684182}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1485758639, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Script: {fileID: 202613336, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: overSpeedDamagerConstants
-  Ports:
-  - Port:
-      type: 3
-      valueType: 0
-      ID: step1B
-    StartingValue: 390
-  - Port:
-      type: 3
-      valueType: 0
-      ID: step2B
-    StartingValue: 0.0165
-  - Port:
-      type: 3
-      valueType: 0
-      ID: step3B
-    StartingValue: 0
-  - Port:
-      type: 3
-      valueType: 0
-      ID: audioMultiplier
-    StartingValue: 15
-  _json: '[{"Port":{"ID":"step1B","type":"READONLY_OUT","valueType":"GENERIC"},"StartingValue":390},{"Port":{"ID":"step2B","type":"READONLY_OUT","valueType":"GENERIC"},"StartingValue":0.0165},{"Port":{"ID":"step3B","type":"READONLY_OUT","valueType":"GENERIC"},"StartingValue":0},{"Port":{"ID":"audioMultiplier","type":"READONLY_OUT","valueType":"GENERIC"},"StartingValue":15}]'
---- !u!114 &2545015714238299740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2212451255632684182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -90173034, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ID: step1
-  aReader:
-    valueType: 104
-    ID: WHEEL_RPM_ABS
-    writeAllowed: 0
-  bReader:
-    valueType: 0
-    ID: STEP1B
-    writeAllowed: 0
-  addReadOut:
-    type: 3
-    valueType: 0
-    ID: STEP1_OUT
-  negativeA: 0
-  negativeB: 1
-  aJson: '{"ID":"WHEEL_RPM_ABS","valueType":"RPM","writeAllowed":false}'
-  bJson: '{"ID":"STEP1B","valueType":"GENERIC","writeAllowed":false}'
-  outJson: '{"ID":"STEP1_OUT","type":"READONLY_OUT","valueType":"GENERIC"}'
---- !u!114 &3454120513300599877
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2212451255632684182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1464646225, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ID: step2
-  aReader:
-    valueType: 0
-    ID: STEP1_OUT
-    writeAllowed: 0
-  bReader:
-    valueType: 0
-    ID: STEP2B
-    writeAllowed: 0
-  mulReadOut:
-    type: 3
-    valueType: 0
-    ID: STEP2_OUT
-  invertA: 0
-  invertB: 0
-  aJson: '{"ID":"STEP1_OUT","valueType":"GENERIC","writeAllowed":false}'
-  bJson: '{"ID":"STEP2B","valueType":"GENERIC","writeAllowed":false}'
-  outJson: '{"ID":"STEP2_OUT","type":"READONLY_OUT","valueType":"GENERIC"}'
---- !u!114 &5007865855284848870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2212451255632684182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1545858176, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ID: overSpeedDmg
-  type: 0
-  readers:
-  - valueType: 0
-    ID: STEP2_OUT
-    writeAllowed: 0
-  - valueType: 0
-    ID: STEP3B
-    writeAllowed: 0
-  outReadOut:
-    type: 3
-    valueType: 52
-    ID: OUT
-  _readers: '[{"ID":"STEP2_OUT","valueType":"GENERIC","writeAllowed":false},{"ID":"STEP3B","valueType":"GENERIC","writeAllowed":false}]'
-  _out: '{"ID":"OUT","type":"READONLY_OUT","valueType":"DAMAGE"}'
---- !u!114 &1355112020586577669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2212451255632684182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1464646225, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ID: overSpeedDmgAudio
-  aReader:
-    valueType: 0
-    ID: OSD_OUT
-    writeAllowed: 0
-  bReader:
-    valueType: 0
-    ID: MULTIPLIER
-    writeAllowed: 0
-  mulReadOut:
-    type: 3
-    valueType: 0
-    ID: AUDIO_OUT
-  invertA: 0
-  invertB: 0
-  aJson: '{"ID":"OSD_OUT","valueType":"GENERIC","writeAllowed":false}'
-  bJson: '{"ID":"MULTIPLIER","valueType":"GENERIC","writeAllowed":false}'
-  outJson: '{"ID":"AUDIO_OUT","type":"READONLY_OUT","valueType":"GENERIC"}'
---- !u!114 &5411940704843668380
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2212451255632684182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -90173034, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ID: wheelRpmMin
-  aReader:
-    valueType: 0
-    ID: WHEEL_RPM_TOMIN
-    writeAllowed: 0
-  bReader:
-    valueType: 0
-    ID: ZERO
-    writeAllowed: 0
-  addReadOut:
-    type: 3
-    valueType: 0
-    ID: WHEEL_RPM_MIN
-  negativeA: 1
-  negativeB: 0
-  aJson: '{"ID":"WHEEL_RPM_TOMIN","valueType":"GENERIC","writeAllowed":false}'
-  bJson: '{"ID":"ZERO","valueType":"GENERIC","writeAllowed":false}'
-  outJson: '{"ID":"WHEEL_RPM_MIN","type":"READONLY_OUT","valueType":"GENERIC"}'
---- !u!114 &8861774396358133875
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2212451255632684182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1545858176, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ID: wheelRpmAbsolute
-  type: 0
-  readers:
-  - valueType: 0
-    ID: WHEEL_RPM
-    writeAllowed: 0
-  - valueType: 0
-    ID: WHEEL_RPM_MIN
-    writeAllowed: 0
-  outReadOut:
-    type: 3
-    valueType: 104
-    ID: WHEEL_RPM_ABS
-  _readers: '[{"ID":"WHEEL_RPM","valueType":"GENERIC","writeAllowed":false},{"ID":"WHEEL_RPM_MIN","valueType":"GENERIC","writeAllowed":false}]'
-  _out: '{"ID":"WHEEL_RPM_ABS","type":"READONLY_OUT","valueType":"RPM"}'
+  ID: overSpeedDamager
+  MaxRPM: 365
+  DamagePerSecond: 0
+  OverspeedDamagePerSecond: 60
+  ScalingFactor: 20
 --- !u!1 &2316885340760053655
 GameObject:
   m_ObjectHideFlags: 0
@@ -9321,7 +9074,7 @@ MonoBehaviour:
   efficiencyAtMaxCombustion: 0.5
   combustionRateSmoothTime: 5
   temperatureSmoothTime: 15
-  startupMaxPressure: 13
+  startupMaxPressure: 10
 --- !u!114 &5739111794454234640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9583,7 +9336,7 @@ MonoBehaviour:
   m_Script: {fileID: 755482942, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wheelTransform: {fileID: 0}
+  wheelTransform: {fileID: 2462004663538807928}
   localRotationAxis: {x: 1, y: 0, z: 0}
 --- !u!1 &2467332790185185818
 GameObject:
@@ -9692,7 +9445,7 @@ MonoBehaviour:
   m_Script: {fileID: 755482942, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wheelTransform: {fileID: 0}
+  wheelTransform: {fileID: 2461860699422263122}
   localRotationAxis: {x: 1, y: 0, z: 0}
 --- !u!1 &2478854030121567203
 GameObject:
@@ -9723,7 +9476,7 @@ Transform:
   m_Children:
   - {fileID: 6923469362081906003}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 14
+  m_RootOrder: 15
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2485869888303876885
 GameObject:
@@ -10049,50 +9802,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   syncTag: o3
---- !u!1 &2579928289448103758
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 18560627985815927}
-  - component: {fileID: 4259399779635816154}
-  m_Layer: 0
-  m_Name: o6
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &18560627985815927
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2579928289448103758}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00012, y: 0, z: 0.00153}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 6282955649320182792}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4259399779635816154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2579928289448103758}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1095956958, guid: b247489fc36790c41b197410cd8386d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  syncTag: o6
 --- !u!1 &2618496316315025472
 GameObject:
   m_ObjectHideFlags: 0
@@ -10216,7 +9925,7 @@ Transform:
   - {fileID: 2817692245808969197}
   - {fileID: 467727774265532688}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 16
+  m_RootOrder: 17
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2660011334646340051
 GameObject:
@@ -10397,8 +10106,9 @@ Transform:
   - {fileID: 7728218201352135919}
   - {fileID: 2381647628351529728}
   - {fileID: 5502437112960957004}
+  - {fileID: 2919520270913805020}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7272254910210869143
 MonoBehaviour:
@@ -11160,7 +10870,7 @@ MonoBehaviour:
           m_RotationOrder: 4
   - particlesParent: {fileID: 4972135550156565249}
     particleUpdaters:
-    - portId: injectorParticles.INJECTOR_R_PARTICLES_CLAMP
+    - portId: injectorParticlesRCMP.INJECTOR_R_PARTICLES_CLAMP
       inputModifier:
         valueMultiplier: 1
         valueOffset: 0
@@ -11244,7 +10954,7 @@ MonoBehaviour:
           m_RotationOrder: 4
   - particlesParent: {fileID: 6806126377145521298}
     particleUpdaters:
-    - portId: injectorParticles.INJECTOR_L_PARTICLES_CLAMP
+    - portId: injectorParticlesLCMP.INJECTOR_L_PARTICLES_CLAMP
       inputModifier:
         valueMultiplier: 1
         valueOffset: 0
@@ -11504,8 +11214,8 @@ MonoBehaviour:
   - '[{"inputModifier":{"absoluteInputValue":false,"absoluteResultValue":false,"valueMultiplier":1,"valueOffset":0},"portId":"steamEngine.STEAM_CHEST_PRESSURE","propertiesToUpdate":[{"propertyChangeCurve":{"keys":[{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":"None"},{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"ON_OFF"},{"propertyChangeCurve":{"keys":[{"inTangent":0.08333334,"inWeight":0,"outTangent":0.08333334,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":"None"},{"inTangent":0.08333334,"inWeight":0,"outTangent":0.08333334,"outWeight":0,"tangentMode":0,"time":12,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"RATE_OVER_TIME"}]},{"inputModifier":{"absoluteInputValue":false,"absoluteResultValue":false,"valueMultiplier":1,"valueOffset":0},"portId":"traction.FORWARD_SPEED_EXT_IN","propertiesToUpdate":[{"propertyChangeCurve":{"keys":[{"inTangent":-0.0852168,"inWeight":0,"outTangent":-0.0852168,"outWeight":0.08717979,"tangentMode":0,"time":0,"value":1,"weightedMode":"Both"},{"inTangent":-0.9947581,"inWeight":0.04102532,"outTangent":-0.9947581,"outWeight":0.1523554,"tangentMode":0,"time":1.5,"value":0,"weightedMode":"Both"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"ON_OFF"}]}]'
   - '[{"inputModifier":{"absoluteInputValue":false,"absoluteResultValue":false,"valueMultiplier":1,"valueOffset":0},"portId":"dynamo.DYNAMO_FLOW_NORMALIZED","propertiesToUpdate":[{"propertyChangeCurve":{"keys":[{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":"None"},{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"ON_OFF"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SPEED_MULTIPLIER"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SIZE_MULTIPLIER"}]}]'
   - '[{"inputModifier":{"absoluteInputValue":false,"absoluteResultValue":false,"valueMultiplier":1,"valueOffset":0},"portId":"compressor.PRODUCTION_RATE_NORMALIZED","propertiesToUpdate":[{"propertyChangeCurve":{"keys":[{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":"None"},{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"ON_OFF"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SPEED_MULTIPLIER"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SIZE_MULTIPLIER"}]}]'
-  - '[{"inputModifier":{"absoluteInputValue":false,"absoluteResultValue":false,"valueMultiplier":1,"valueOffset":0},"portId":"injectorParticles.INJECTOR_R_PARTICLES_CLAMP","propertiesToUpdate":[{"propertyChangeCurve":{"keys":[{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":"None"},{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"ON_OFF"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SPEED_MULTIPLIER"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SIZE_MULTIPLIER"}]}]'
-  - '[{"inputModifier":{"absoluteInputValue":false,"absoluteResultValue":false,"valueMultiplier":1,"valueOffset":0},"portId":"injectorParticles.INJECTOR_L_PARTICLES_CLAMP","propertiesToUpdate":[{"propertyChangeCurve":{"keys":[{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":"None"},{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"ON_OFF"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SPEED_MULTIPLIER"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SIZE_MULTIPLIER"}]}]'
+  - '[{"inputModifier":{"absoluteInputValue":false,"absoluteResultValue":false,"valueMultiplier":1,"valueOffset":0},"portId":"injectorParticlesRCMP.INJECTOR_R_PARTICLES_CLAMP","propertiesToUpdate":[{"propertyChangeCurve":{"keys":[{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":"None"},{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"ON_OFF"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SPEED_MULTIPLIER"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SIZE_MULTIPLIER"}]}]'
+  - '[{"inputModifier":{"absoluteInputValue":false,"absoluteResultValue":false,"valueMultiplier":1,"valueOffset":0},"portId":"injectorParticlesLCMP.INJECTOR_L_PARTICLES_CLAMP","propertiesToUpdate":[{"propertyChangeCurve":{"keys":[{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":"None"},{"inTangent":1,"inWeight":0,"outTangent":1,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"ON_OFF"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SPEED_MULTIPLIER"},{"propertyChangeCurve":{"keys":[{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":0,"value":0.1,"weightedMode":"None"},{"inTangent":0.9,"inWeight":0,"outTangent":0.9,"outWeight":0,"tangentMode":0,"time":1,"value":1,"weightedMode":"None"}],"postWrapMode":"ClampForever","preWrapMode":"ClampForever"},"propertyType":"START_SIZE_MULTIPLIER"}]}]'
   _goColorPort:
   - {fileID: 1769063126307409011}
   - {fileID: 1769063126307409011}
@@ -12789,6 +12499,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &7890913664310709008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12806,6 +12521,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &3240567509587861897
 GameObject:
   m_ObjectHideFlags: 0
@@ -13141,6 +12861,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &3307483774960291304
 GameObject:
   m_ObjectHideFlags: 0
@@ -15157,7 +14882,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 42
+  m_RootOrder: 43
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1659354866992698963
 MonoBehaviour:
@@ -15658,6 +15383,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &8661797986737845129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15675,6 +15405,43 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
+--- !u!1 &4286550641893580399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5272696585865751253}
+  m_Layer: 0
+  m_Name: '[custom tutorial]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5272696585865751253
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4286550641893580399}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 5458280684767472224}
+  - {fileID: 2043275992324695920}
+  m_Father: {fileID: 6923559146813231640}
+  m_RootOrder: 8
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4293105896795034939
 GameObject:
   m_ObjectHideFlags: 0
@@ -16157,7 +15924,7 @@ MonoBehaviour:
   m_Script: {fileID: 755482942, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wheelTransform: {fileID: 0}
+  wheelTransform: {fileID: 4428512872538566525}
   localRotationAxis: {x: 1, y: 0, z: 0}
 --- !u!1 &4423051291284273303
 GameObject:
@@ -16266,7 +16033,7 @@ MonoBehaviour:
   m_Script: {fileID: 755482942, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wheelTransform: {fileID: 0}
+  wheelTransform: {fileID: 4428649835859352663}
   localRotationAxis: {x: 1, y: 0, z: 0}
 --- !u!1 &4424545648503278535
 GameObject:
@@ -16459,6 +16226,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &8941115124966162576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16476,6 +16248,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &4474644523976787308
 GameObject:
   m_ObjectHideFlags: 0
@@ -16886,6 +16663,103 @@ MonoBehaviour:
     _saturation: 1
     _shape: 0
   _json: '{"_affectCeiling":false,"_edgeFadeoff":0,"_enableJitter":false,"_faceSharpness":0,"_layerMode":"None","_layerProjection":"Local","_mode":"Dry","_sampleJitter":0,"_saturation":1,"_shape":"Cube","_xLayer":{},"_yLayer":{},"_zLayer":{}}'
+--- !u!1 &4605989605646411709
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2447481559920289689}
+  - component: {fileID: 870091745482158788}
+  m_Layer: 0
+  m_Name: o7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2447481559920289689
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4605989605646411709}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.000147, y: 0, z: 0.001566}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 6282955649320182792}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &870091745482158788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4605989605646411709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1095956958, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  syncTag: o7
+--- !u!1 &4606629337285047371
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4494936366528556715}
+  - component: {fileID: 6564066652973307780}
+  m_Layer: 0
+  m_Name: VGKaboom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4494936366528556715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4606629337285047371}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 2919520270913805020}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6564066652973307780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4606629337285047371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1949925115, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SystemToCopy: 0
+  ForcePlay: 0
+  AllowReplacing: 1
+  UseCustomSortingFudge: 0
+  SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &4614318424889651090
 GameObject:
   m_ObjectHideFlags: 0
@@ -17919,6 +17793,50 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   allowDrilling: 0
+--- !u!1 &4930414148128712176
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5650543730402348736}
+  - component: {fileID: 1261692036019511756}
+  m_Layer: 0
+  m_Name: o6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5650543730402348736
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4930414148128712176}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.000147, y: -0, z: 0.001566}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1138003950450425231}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1261692036019511756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4930414148128712176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1095956958, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  syncTag: o6
 --- !u!1 &4931700018950811869
 GameObject:
   m_ObjectHideFlags: 0
@@ -18028,6 +17946,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &10893922452036921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18045,6 +17968,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &4972135550156565249
 GameObject:
   m_ObjectHideFlags: 0
@@ -18094,6 +18022,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &5880275004091442605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18111,6 +18044,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &4996890775698421313
 GameObject:
   m_ObjectHideFlags: 0
@@ -18596,7 +18534,7 @@ MonoBehaviour:
   m_Script: {fileID: -1464646225, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: injectorParticles
+  ID: injectorParticlesN2
   aReader:
     valueType: 0
     ID: I_NORMALIZED2
@@ -18626,7 +18564,7 @@ MonoBehaviour:
   m_Script: {fileID: -1464646225, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: injectorParticles
+  ID: injectorParticlesN
   aReader:
     valueType: 0
     ID: I_NORMALIZED
@@ -18656,7 +18594,7 @@ MonoBehaviour:
   m_Script: {fileID: -1545858176, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: injectorParticles
+  ID: injectorParticlesRCMP
   type: 1
   readers:
   - valueType: 0
@@ -18683,7 +18621,7 @@ MonoBehaviour:
   m_Script: {fileID: -1545858176, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: injectorParticles
+  ID: injectorParticlesLCMP
   type: 1
   readers:
   - valueType: 0
@@ -19121,7 +19059,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 46
+  m_RootOrder: 47
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1725532440134757262
 MonoBehaviour:
@@ -19292,7 +19230,7 @@ Transform:
   m_LocalScale: {x: 0.01, y: 0.009999997, z: 0.009999998}
   m_Children: []
   m_Father: {fileID: 6282955649320182792}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &967891465703054369
 MeshFilter:
@@ -19926,7 +19864,7 @@ Transform:
   m_LocalScale: {x: 4, y: 1, z: 9.172789}
   m_Children: []
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 22
+  m_RootOrder: 23
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5338306296926091835
 MonoBehaviour:
@@ -20014,7 +19952,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 45
+  m_RootOrder: 46
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3756306226159504897
 MonoBehaviour:
@@ -20243,7 +20181,7 @@ Transform:
   - {fileID: 8804174361222907234}
   - {fileID: 551428666047635025}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 19
+  m_RootOrder: 20
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5846417357413102819
 MonoBehaviour:
@@ -20624,7 +20562,7 @@ MonoBehaviour:
   ID: lubricator
   oilCapacity: 1
   oilLeakageRate: 0.00015
-  oilConsumptionPerRev: 0.00065
+  oilConsumptionPerRev: 0.001
   refillPerRev: 0.002
   manualRefillTime: 10
 --- !u!1 &6115490454771757816
@@ -20687,7 +20625,7 @@ Transform:
   m_Children:
   - {fileID: 605482441970303837}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 15
+  m_RootOrder: 16
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6149963026436413087
 GameObject:
@@ -20751,6 +20689,56 @@ Transform:
   m_Father: {fileID: 1578329746711603478}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6249395050654777117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4732117734672915794}
+  - component: {fileID: 5195713241460603192}
+  m_Layer: 0
+  m_Name: constantZero
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4732117734672915794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6249395050654777117}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 8016797799422053240}
+  m_RootOrder: 40
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5195713241460603192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6249395050654777117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1234263794, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ID: constantZero
+  value: 0
+  port:
+    type: 3
+    valueType: 0
+    ID: CONST_ZERO
+  _json: '{"ID":"CONST_ZERO","type":"READONLY_OUT","valueType":"GENERIC"}'
 --- !u!1 &6263865623684217701
 GameObject:
   m_ObjectHideFlags: 0
@@ -21028,6 +21016,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &4811096123178274212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21045,6 +21038,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &6342003598283279266
 GameObject:
   m_ObjectHideFlags: 0
@@ -21297,6 +21295,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &6379012438412948066
 GameObject:
   m_ObjectHideFlags: 0
@@ -21949,6 +21952,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &6786078996185202825
 GameObject:
   m_ObjectHideFlags: 0
@@ -22169,6 +22177,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &3661148882680883226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22186,6 +22199,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &6914609216698717389
 GameObject:
   m_ObjectHideFlags: 0
@@ -22367,7 +22385,7 @@ MonoBehaviour:
   numberOfPoweredAxlesPortId: poweredAxles.NUM
   sandCoefPortId: sander.SAND_COEF
   engineBrakingActivePortId: 
-  buttonRender: 0
+  _buttons: 0
 --- !u!1 &6978199271341926621
 GameObject:
   m_ObjectHideFlags: 0
@@ -22400,7 +22418,7 @@ Transform:
   - {fileID: 5734531599352988146}
   - {fileID: 2982871234610966770}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 10
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5916304934626445859
 MonoBehaviour:
@@ -22465,6 +22483,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &1066792366884326260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22482,6 +22505,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &7055023252296199300
 GameObject:
   m_ObjectHideFlags: 0
@@ -22675,6 +22703,50 @@ MonoBehaviour:
   portId: throttle.EXT_IN
   ControlType: 1
   controlBlocker: {fileID: 0}
+--- !u!1 &7098069205210358608
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5458280684767472224}
+  - component: {fileID: 3758029062225916177}
+  m_Layer: 0
+  m_Name: Speedometer_CT
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5458280684767472224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7098069205210358608}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.963, y: 2.689, z: -1.826}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 5272696585865751253}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3758029062225916177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7098069205210358608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1597848576, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Id: Speedometer_CT
 --- !u!1 &7104774646374729563
 GameObject:
   m_ObjectHideFlags: 0
@@ -22751,7 +22823,7 @@ Transform:
   m_Children:
   - {fileID: 3415181042303880283}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 9
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7186498802211702492
 GameObject:
@@ -22820,7 +22892,7 @@ Transform:
   - {fileID: 3477205538621110185}
   - {fileID: 6860716156670258664}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 13
+  m_RootOrder: 14
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7222780984966636091
 GameObject:
@@ -23059,7 +23131,7 @@ MonoBehaviour:
   - {fileID: 4425496316109829713}
   - {fileID: 6395616781862150044}
   - {fileID: 1325555851796981929}
-  buttonRender: 0
+  _buttons: 0
 --- !u!114 &5500009245044274569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23636,7 +23708,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 44
+  m_RootOrder: 45
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2137027366768175717
 MonoBehaviour:
@@ -23754,8 +23826,8 @@ MonoBehaviour:
   defaultFeedwaterTemperature: 25
   waterConsumptionMultiplier: 1.5
   maxBlowdownRate: 5
-  safetyValveOpeningPressure: 15
-  safetyValveClosingPressure: 14.7
+  safetyValveOpeningPressure: 13
+  safetyValveClosingPressure: 12.7
   safetyValveSlop: 0.1
   maxSafetyValveVentRate: 2
   spawnPressure: 1
@@ -23886,6 +23958,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &3641331999772220375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23903,6 +23980,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &7708660999110786262
 GameObject:
   m_ObjectHideFlags: 0
@@ -24107,6 +24189,11 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!114 &7434672818083361421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24124,6 +24211,42 @@ MonoBehaviour:
   AllowReplacing: 0
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
+--- !u!1 &7869012078131589060
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2919520270913805020}
+  m_Layer: 0
+  m_Name: ValveGearKaboom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2919520270913805020
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7869012078131589060}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 4494936366528556715}
+  m_Father: {fileID: 5294557717326092687}
+  m_RootOrder: 13
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7873988939476342992
 GameObject:
   m_ObjectHideFlags: 0
@@ -24232,7 +24355,7 @@ Transform:
   m_Children:
   - {fileID: 2464922090698865194}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 17
+  m_RootOrder: 18
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7905767629264003906
 GameObject:
@@ -24640,7 +24763,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 4
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6541586754979586643
 MonoBehaviour:
@@ -24674,12 +24797,12 @@ MonoBehaviour:
   - oilingPoints.MECHANICAL_DAMAGE
   - steamEngine.GENERATED_MECHANICAL_DAMAGE
   - traction.WHEEL_RPM_EXT_IN
+  - traction.WHEEL_SPEED_KMH_EXT_IN
+  - overSpeedDamager.RPM_NORMALIZED
+  - overSpeedDamager.GENERATED_DAMAGE
+  - overSpeedDamager.OVERSPEED_SOUND
+  - steamEngine.HEALTH_STATE_EXT_IN
   - oilingPoints.LOWEST_OIL_LEVEL_AUDIO
-  - step1.STEP1_OUT
-  - step2.STEP2_OUT
-  - overSpeedDmg.OUT
-  - overSpeedDmgAudio.AUDIO_OUT
-  - wheelRpmAbsolute.WHEEL_RPM_ABS
   PortReferenceIds:
   - steamEngine.CRANK_RPM
   UseColours: 1
@@ -24794,7 +24917,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 43
+  m_RootOrder: 44
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1335762022780157451
 MonoBehaviour:
@@ -24899,7 +25022,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8016797799422053240}
-  m_RootOrder: 48
+  m_RootOrder: 49
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9079951622226931983
 MonoBehaviour:
@@ -24961,6 +25084,50 @@ Transform:
   m_Father: {fileID: 1578329746711603478}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8093551705177833035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2043275992324695920}
+  - component: {fileID: 1457225323137559967}
+  m_Layer: 0
+  m_Name: ValveGear_CT
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2043275992324695920
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8093551705177833035}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.1, y: 0.482, z: 2.119}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 5272696585865751253}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1457225323137559967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8093551705177833035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1597848576, guid: b247489fc36790c41b197410cd8386d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Id: ValveGear_CT
 --- !u!1 &8097307826032032128
 GameObject:
   m_ObjectHideFlags: 0
@@ -26412,7 +26579,7 @@ Transform:
   m_Children:
   - {fileID: 1906661806783894562}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 21
+  m_RootOrder: 22
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7345600184950656645
 MonoBehaviour:
@@ -26699,7 +26866,7 @@ Transform:
   m_LocalScale: {x: 0.009999999, y: 0.01, z: 0.009999997}
   m_Children: []
   m_Father: {fileID: 1138003950450425231}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1492822549447586742
 MeshFilter:
@@ -26777,7 +26944,7 @@ Transform:
   m_Children:
   - {fileID: 7695164594507324354}
   m_Father: {fileID: 6923559146813231640}
-  m_RootOrder: 11
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8614289320085142382
 GameObject:
@@ -26827,6 +26994,11 @@ MonoBehaviour:
   AllowReplacing: 1
   UseCustomSortingFudge: 0
   SortingFudge: 10
+  UseCustomStartSize: 0
+  StartSizeMultiplier: 1
+  StartSizeMultiplier3D: {x: 1, y: 1, z: 1}
+  UseCustomShapeSize: 0
+  ShapeSizeMultiplier: {x: 1, y: 1, z: 1}
 --- !u!1 &8624355319595818684
 GameObject:
   m_ObjectHideFlags: 0
@@ -26956,8 +27128,8 @@ Transform:
   m_LocalPosition: {x: 0.25890014, y: 0.47949362, z: -1.0175086}
   m_LocalScale: {x: 100, y: 99.99999, z: 99.999985}
   m_Children:
-  - {fileID: 5381888267043702110}
   - {fileID: 5962257602612655616}
+  - {fileID: 5650543730402348736}
   m_Father: {fileID: 5085857745103884058}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: -88.90282, y: 90.00071, z: -90.00071}

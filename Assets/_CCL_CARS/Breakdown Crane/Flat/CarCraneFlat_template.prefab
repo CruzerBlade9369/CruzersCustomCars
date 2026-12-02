@@ -1398,8 +1398,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1012518824693132182}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.38, z: 0}
-  m_LocalScale: {x: 3.13, y: 1.1, z: 13.09}
+  m_LocalPosition: {x: 0, y: 1.201, z: 0}
+  m_LocalScale: {x: 3.13, y: 1.072489, z: 13.09}
   m_Children: []
   m_Father: {fileID: 7040793611694675285}
   m_RootOrder: 0
@@ -1985,6 +1985,7 @@ MonoBehaviour:
   electricalPTDamagerPortIds: []
   electricalPTHealthStateExternalInPortIds: []
   electricalPTOffExternalInPortIds: []
+  _buttons: 0
 --- !u!114 &9217123347998197349
 MonoBehaviour:
   m_ObjectHideFlags: 0

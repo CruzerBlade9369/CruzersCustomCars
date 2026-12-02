@@ -15,7 +15,7 @@ MonoBehaviour:
   PackId: Jk3
   PackName: Jk3
   Author: Lilla, Cruzer
-  Version: 1.0.1
+  Version: 1.1.0
   HomePage: 
   Repository: https://raw.githubusercontent.com/CruzerBlade9369/CruzersCustomCars/refs/heads/main/Releases/Jk3/repository.json
   Cars:
@@ -24,9 +24,10 @@ MonoBehaviour:
   ExtraModels: []
   PaintSubstitutions:
   - {fileID: 11400000, guid: 765f81c323035b44aa71f0afcd93f15f, type: 2}
+  - {fileID: 11400000, guid: 0b494b32c26e36c48af9934e9bcb0c00, type: 2}
   ProceduralMaterials: {fileID: 11400000, guid: eea9224bcd89ec54d8d7fc3edd983f5e,
     type: 2}
   ExtraTranslations: {fileID: 11400000, guid: d36dfd00b518aea43b3092653aae77d8, type: 2}
   AdditionalDependencies: []
   _buttons: 0
-  ExporterVersion: 3.1.2
+  ExporterVersion: 3.1.8

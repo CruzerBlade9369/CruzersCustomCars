@@ -15,7 +15,7 @@ MonoBehaviour:
   PackId: BreakdownCrane
   PackName: Breakdown Crane
   Author: Cruzer
-  Version: 1.0.3
+  Version: 1.1.0
   HomePage: 
   Repository: https://raw.githubusercontent.com/CruzerBlade9369/CruzersCustomCars/main/repository.json
   Cars:
@@ -27,4 +27,4 @@ MonoBehaviour:
   ExtraTranslations: {fileID: 11400000, guid: d36dfd00b518aea43b3092653aae77d8, type: 2}
   AdditionalDependencies: []
   _buttons: 0
-  ExporterVersion: 3.1.2
+  ExporterVersion: 3.1.4

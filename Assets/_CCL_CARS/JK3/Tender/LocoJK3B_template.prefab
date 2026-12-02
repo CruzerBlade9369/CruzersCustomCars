@@ -2498,6 +2498,7 @@ MonoBehaviour:
   m_Script: {fileID: 202801493, guid: b247489fc36790c41b197410cd8386d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AutoClearRemovedConnections: 1
   executionOrder:
   - {fileID: 5701612625943060993}
   - {fileID: 3969082152262794635}
@@ -3645,6 +3646,7 @@ MonoBehaviour:
   electricalPTDamagerPortIds: []
   electricalPTHealthStateExternalInPortIds: []
   electricalPTOffExternalInPortIds: []
+  _buttons: 0
 --- !u!114 &4951582174371891420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4564,7 +4566,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7229965732632395395
 Transform:
   m_ObjectHideFlags: 0
@@ -8750,7 +8752,7 @@ MonoBehaviour:
   - {fileID: 5144289172270855969}
   - {fileID: 4425439337011332959}
   - {fileID: 4428668860919261923}
-  buttonRender: 0
+  _buttons: 0
 --- !u!1 &8086878547219696958
 GameObject:
   m_ObjectHideFlags: 0
